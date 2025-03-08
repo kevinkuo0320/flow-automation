@@ -6,6 +6,10 @@ import {
   Bot,
   Workflow,
   Zap,
+  FileText,
+  Receipt,
+  CreditCard,
+  ClipboardCheck,
 } from "lucide-react";
 
 export default function LandingPage() {
@@ -34,6 +38,54 @@ export default function LandingPage() {
       description:
         "Connect with your favorite tools and services seamlessly",
       icon: Zap,
+    },
+  ];
+
+  const useCases = [
+    {
+      title: "Automated Invoice Processing",
+      problem: "Companies receive thousands of invoices via email, PDFs, or paper, requiring manual data entry into accounting systems.",
+      solution: [
+        "AI-driven OCR extracts invoice details",
+        "System validates data against purchase orders",
+        "Automates payment scheduling",
+        "Sends approval requests via Slack or email"
+      ],
+      impact: [
+        "Reduces data entry errors by 80%",
+        "Speeds up processing from 3 days to minutes",
+        "Ensures compliance with policies"
+      ],
+      icon: FileText,
+    },
+    {
+      title: "Expense Report Automation",
+      problem: "Employees submit expense reports manually, requiring finance teams to verify receipts, categorize expenses, and approve reimbursements.",
+      solution: [
+        "AI reads and categorizes receipts automatically",
+        "Auto-fills details into expense systems",
+        "Flags potential fraud",
+        "Smart approval routing"
+      ],
+      impact: [
+        "Cuts processing time by 70%",
+        "Improves compliance with fraud detection"
+      ],
+      icon: Receipt,
+    },
+    {
+      title: "Smart Inventory Replenishment",
+      problem: "Retailers manually track stock and reorder supplies, leading to inefficiencies.",
+      solution: [
+        "AI analyzes historical sales data",
+        "Automatic purchase order creation",
+        "Smart alerts for inventory issues"
+      ],
+      impact: [
+        "Reduces inventory costs by 20%",
+        "Prevents stockout-related losses"
+      ],
+      icon: CreditCard,
     },
   ];
 
@@ -79,6 +131,64 @@ export default function LandingPage() {
                 <feature.icon className="w-12 h-12 text-primary mb-4" />
                 <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
                 <p className="text-muted-foreground">{feature.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Use Cases Section */}
+      <div className="py-24">
+        <div className="container mx-auto px-4">
+          <h2 className="text-3xl font-bold text-center mb-4">
+            Real-World Use Cases
+          </h2>
+          <p className="text-xl text-muted-foreground text-center mb-12">
+            Discover how businesses are transforming with our automation solutions
+          </p>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {useCases.map((useCase) => (
+              <div
+                key={useCase.title}
+                className="bg-card rounded-xl p-6 shadow-lg border border-border/50 hover:border-primary/50 transition-colors"
+              >
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="p-2 rounded-lg bg-primary/10">
+                    <useCase.icon className="w-6 h-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-semibold">{useCase.title}</h3>
+                </div>
+
+                <div className="space-y-4">
+                  <div>
+                    <h4 className="text-sm font-semibold text-muted-foreground mb-2">The Challenge</h4>
+                    <p className="text-sm">{useCase.problem}</p>
+                  </div>
+
+                  <div>
+                    <h4 className="text-sm font-semibold text-muted-foreground mb-2">Our Solution</h4>
+                    <ul className="text-sm space-y-1">
+                      {useCase.solution.map((item, index) => (
+                        <li key={index} className="flex items-center gap-2">
+                          <ClipboardCheck className="w-4 h-4 text-primary flex-shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div>
+                    <h4 className="text-sm font-semibold text-muted-foreground mb-2">Business Impact</h4>
+                    <ul className="text-sm space-y-1">
+                      {useCase.impact.map((item, index) => (
+                        <li key={index} className="flex items-center gap-2">
+                          <Zap className="w-4 h-4 text-primary flex-shrink-0" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
