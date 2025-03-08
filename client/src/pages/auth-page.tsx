@@ -40,7 +40,7 @@ export default function AuthPage() {
       <div className="flex-1 flex items-center justify-center p-8">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>Welcome to BPA Platform</CardTitle>
+            <CardTitle>Welcome to kkFlow AI</CardTitle>
           </CardHeader>
           <CardContent>
             <Tabs defaultValue="login">

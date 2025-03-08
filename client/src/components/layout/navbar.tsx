@@ -16,7 +16,7 @@ export default function Navbar() {
               className="text-2xl font-bold cursor-pointer" 
               onClick={() => setLocation("/")}
             >
-              BPA Platform
+              kkFlow AI
             </h1>
             <div className="hidden md:flex items-center gap-6">
               <Button 
@@ -32,6 +32,13 @@ export default function Navbar() {
                 className={location === "/pricing" ? "text-primary" : ""}
               >
                 Pricing
+              </Button>
+              <Button 
+                variant="link" 
+                onClick={() => setLocation("/about")}
+                className={location === "/about" ? "text-primary" : ""}
+              >
+                About 
               </Button>
             </div>
           </div>

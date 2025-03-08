@@ -1,5 +1,5 @@
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { useLocation } from "wouter";
 import { Check } from "lucide-react";
 import {
   Card,
@@ -9,9 +9,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
+import PaymentModal from "@/components/PaymentModal";
+import { useLocation } from "wouter";
 export default function PricingPage() {
+  const [selectedPlan, setSelectedPlan] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [, setLocation] = useLocation();
+
 
   const plans = [
     {
@@ -55,6 +59,16 @@ export default function PricingPage() {
     },
   ];
 
+  const openModal = (plan) => {
+    setSelectedPlan(plan);
+    setIsModalOpen(true);
+  };
+
+  const closeModal = () => {
+    setIsModalOpen(false);
+    setSelectedPlan(null);
+  };
+
   return (
     <div className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-24">
@@ -69,11 +83,10 @@ export default function PricingPage() {
           {plans.map((plan) => (
             <Card
               key={plan.name}
-              className={`relative ${
-                plan.popular
-                  ? "border-primary shadow-lg scale-105"
-                  : "border-border"
-              }`}
+              className={`relative ${plan.popular
+                ? "border-primary shadow-lg scale-105"
+                : "border-border"
+                }`}
             >
               {plan.popular && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2">
@@ -106,15 +119,40 @@ export default function PricingPage() {
                 <Button
                   className="w-full"
                   variant={plan.popular ? "default" : "outline"}
-                  onClick={() => setLocation("/auth")}
+                  onClick={() =>
+                    plan.price === "Custom" ? console.log("Contact Sales") :
+                      plan.price === "$79" ?
+                        openModal(plan) :
+                        setLocation("/auth")
+                  }
                 >
-                  {plan.price === "Custom" ? "Contact Sales" : "Start Free Trial"}
+                  {plan.price === "Custom" ? "Contact Sales" :
+                    plan.price === "$79" ?
+                      "Pay with card" :
+                      "Start Free Trial"
+                  }
                 </Button>
               </CardFooter>
+              {plan.price === "$79" && (
+                <Card>
+                  <CardFooter>
+                    <Button
+                      className="w-full"
+                      variant={plan.popular ? "default" : "outline"}
+                      onClick={() => setLocation("/auth")}
+                    >
+                      Pay with Crypto
+                    </Button>
+                  </CardFooter>
+                </Card>
+              )}
             </Card>
           ))}
         </div>
       </div>
+
+      {/* Payment Modal */}
+      <PaymentModal isOpen={isModalOpen} closeModal={closeModal} plan={selectedPlan} />
     </div>
   );
 }

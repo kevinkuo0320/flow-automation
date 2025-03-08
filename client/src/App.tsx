@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import HomePage from "@/pages/home-page";
 import AuthPage from "@/pages/auth-page";
+import AboutPage from "@/pages/about-page";
 import LandingPage from "@/pages/landing-page";
 import PricingPage from "@/pages/pricing-page";
 import { AuthProvider } from "@/hooks/use-auth";
@@ -18,6 +19,7 @@ function Router() {
       <Switch>
         <Route path="/" component={LandingPage} />
         <Route path="/pricing" component={PricingPage} />
+        <Route path="/about" component={AboutPage} />
         <ProtectedRoute path="/dashboard" component={HomePage} />
         <Route path="/auth" component={AuthPage} />
         <Route component={NotFound} />

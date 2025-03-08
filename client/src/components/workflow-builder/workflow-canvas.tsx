@@ -105,7 +105,7 @@ export default function WorkflowBuilder({ onSave }: WorkflowBuilderProps) {
   });
 
   return (
-    <div className="flex h-full">
+    <div className="flex ">
       <WorkflowSidebar />
       <div className="flex-1 flex flex-col">
         <div className="p-4 border-b">
