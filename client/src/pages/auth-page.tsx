@@ -11,8 +11,8 @@ import { useLocation } from "wouter";
 import { Form, FormControl, FormField, FormItem, FormMessage } from "@/components/ui/form";
 
 export default function AuthPage() {
-  const { user, loginMutation, registerMutation } = useAuth();
   const [, setLocation] = useLocation();
+  const { user, loginMutation, registerMutation } = useAuth();
 
   if (user) {
     setLocation("/");
