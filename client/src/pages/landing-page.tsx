@@ -59,33 +59,78 @@ export default function LandingPage() {
       icon: FileText,
     },
     {
-      title: "Expense Report Automation",
-      problem: "Employees submit expense reports manually, requiring finance teams to verify receipts, categorize expenses, and approve reimbursements.",
+      title: "AI-Powered Ticket Triage",
+      problem: "Support teams manually classify and route tickets, causing delays in response times.",
       solution: [
-        "AI reads and categorizes receipts automatically",
-        "Auto-fills details into expense systems",
-        "Flags potential fraud",
-        "Smart approval routing"
+        "NLP analyzes and categorizes incoming tickets",
+        "Routes high-priority cases to human agents",
+        "Suggests AI-generated responses",
+        "Integrates with major service platforms"
       ],
       impact: [
-        "Cuts processing time by 70%",
-        "Improves compliance with fraud detection"
+        "Reduces response time by 50%",
+        "Improves customer satisfaction"
+      ],
+      icon: Bot,
+    },
+    {
+      title: "AI Chatbot for FAQs",
+      problem: "Support teams spend too much time answering repetitive customer queries.",
+      solution: [
+        "AI understands natural language queries",
+        "Provides instant responses to FAQs",
+        "Escalates complex queries to humans",
+        "Pulls real-time CRM data for personalization"
+      ],
+      impact: [
+        "Handles 60%+ of customer queries automatically",
+        "Frees up support agents for complex tasks"
       ],
       icon: Receipt,
     },
     {
-      title: "Smart Inventory Replenishment",
-      problem: "Retailers manually track stock and reorder supplies, leading to inefficiencies.",
+      title: "Lead Qualification & CRM Entry",
+      problem: "Sales reps spend hours manually entering and qualifying leads.",
       solution: [
-        "AI analyzes historical sales data",
-        "Automatic purchase order creation",
-        "Smart alerts for inventory issues"
+        "AI scans emails and messages for leads",
+        "Qualifies leads based on criteria",
+        "Auto-enters data into CRM systems",
+        "Sends follow-up recommendations"
       ],
       impact: [
-        "Reduces inventory costs by 20%",
-        "Prevents stockout-related losses"
+        "Increases lead processing efficiency by 70%",
+        "Ensures CRM data accuracy"
       ],
       icon: CreditCard,
+    },
+    {
+      title: "Automated Contract Management",
+      problem: "Manually reviewing and tracking contract deadlines leads to missed renewals.",
+      solution: [
+        "AI extracts key contract terms",
+        "Sends automated renewal reminders",
+        "Syncs with document management systems"
+      ],
+      impact: [
+        "Reduces missed contract renewals by 90%",
+        "Saves legal teams 10+ hours per week"
+      ],
+      icon: FileText,
+    },
+    {
+      title: "Automated Employee Onboarding",
+      problem: "HR teams manually collect documents, create accounts, and schedule training for new employees.",
+      solution: [
+        "AI extracts data from resumes",
+        "Auto-creates employee accounts",
+        "Schedules training and meetings",
+        "Tracks completion of tasks"
+      ],
+      impact: [
+        "Reduces onboarding time from 5 days to hours",
+        "Improves new employee experience"
+      ],
+      icon: ClipboardCheck,
     },
   ];
 
