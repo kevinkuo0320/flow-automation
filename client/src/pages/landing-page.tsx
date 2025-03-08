@@ -53,7 +53,7 @@ export default function LandingPage() {
             <div className="flex gap-4 justify-center">
               <Button
                 size="lg"
-                onClick={() => setLocation("/auth")}
+                onClick={() => setLocation("/pricing")}
                 className="group"
               >
                 Get Started
@@ -94,7 +94,7 @@ export default function LandingPage() {
           Join thousands of businesses that trust our platform for their automation
           needs.
         </p>
-        <Button size="lg" onClick={() => setLocation("/auth")}>
+        <Button size="lg" onClick={() => setLocation("/pricing")}>
           Start Free Trial
         </Button>
       </div>
