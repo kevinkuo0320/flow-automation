@@ -15,7 +15,7 @@ export default function AuthPage() {
   const { user, loginMutation, registerMutation } = useAuth();
 
   if (user) {
-    setLocation("/");
+    setLocation("/dashboard");
     return null;
   }
 
